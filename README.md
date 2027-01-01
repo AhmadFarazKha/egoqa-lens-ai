@@ -469,8 +469,8 @@ not an upscale).
 
 | Video | What it explains | Files |
 |---|---|---|
-| Presentation | All 15 steps scene by scene with English narration, measured results, closing | [`media/presentation.mp4`](media/presentation.mp4) (1920×1080) · [`media/presentation-4k-upscaled.mp4`](media/presentation-4k-upscaled.mp4) (3840×2160 upscaled master) · [thumbnail](media/presentation-thumbnail.png) |
-| Workflow | The system circuit, then every step's node diagram explained node by node | [`media/workflow.mp4`](media/workflow.mp4) (1920×1080) · [`media/workflow-4k-upscaled.mp4`](media/workflow-4k-upscaled.mp4) (3840×2160 upscaled master) · [thumbnail](media/workflow-thumbnail.png) |
+| Presentation | All 15 steps scene by scene with English narration, measured results, closing | [`media/presentation.mp4`](https://github.com/AhmadFarazKha/egoqa-lens-ai/releases/download/v1.0.0/presentation.mp4) (1920×1080) · [`media/presentation-4k-upscaled.mp4`](https://github.com/AhmadFarazKha/egoqa-lens-ai/releases/download/v1.0.0/presentation-4k-upscaled.mp4) (3840×2160 upscaled master) · [thumbnail](media/presentation-thumbnail.png) |
+| Workflow | The system circuit, then every step's node diagram explained node by node | [`media/workflow.mp4`](https://github.com/AhmadFarazKha/egoqa-lens-ai/releases/download/v1.0.0/workflow.mp4) (1920×1080) · [`media/workflow-4k-upscaled.mp4`](https://github.com/AhmadFarazKha/egoqa-lens-ai/releases/download/v1.0.0/workflow-4k-upscaled.mp4) (3840×2160 upscaled master) · [thumbnail](media/workflow-thumbnail.png) |
 
 Honest labelling: the 1080p masters are rendered from native-4K stills with Ken Burns
 motion; the 4K video files are **upscaled masters** from those 1080p renders, never claimed
