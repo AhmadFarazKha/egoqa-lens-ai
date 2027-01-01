@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EgoQA Lens AI — Egocentric Annotation &amp; AI-Video Evaluation</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="hero">
+  <div class="hero-text">
+    <h1>EgoQA Lens AI</h1>
+    <p data-i18n="tagline">Egocentric data annotation, video labeling, QA review and physical-AI video evaluation — one runnable system.</p>
+    <p class="badge" data-i18n="synthetic">Synthetic demo data only — no real footage</p>
+  </div>
+  <label class="lang-box">
+    <span data-i18n="language">Language</span>
+    <select id="langSelect" aria-label="Language">
+      <option value="en">English</option>
+      <option value="ur">اردو</option>
+      <option value="ar">العربية</option>
+      <option value="zh">中文</option>
+    </select>
+  </label>
+</header>
+
+<main>
+  <section class="cards" id="metricCards"></section>
+
+  <section class="panel">
+    <h2 data-i18n="timeline">Annotation timeline — fold_clothes pair (A good vs B flawed)</h2>
+    <div id="timelines"></div>
+    <p class="hint" data-i18n="timelineHint">Segments are labelled actions. The red marker is the first visible physical error, timestamped like a human evaluator would.</p>
+  </section>
+
+  <section class="panel">
+    <h2 data-i18n="rubric">Rubric scores per clip (0–5)</h2>
+    <div id="rubricTable"></div>
+  </section>
+
+  <section class="grid2">
+    <div class="panel">
+      <h2 data-i18n="ab">Pairwise A/B verdicts</h2>
+      <div id="abVerdicts"></div>
+    </div>
+    <div class="panel">
+      <h2 data-i18n="agreement">Inter-rater agreement &amp; QA</h2>
+      <div id="agreementBox"></div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p>EgoQA Lens AI · Ahmad Faraz Khan · <span data-i18n="footer">Original proof-of-work project. Synthetic data; not affiliated with any employer or data platform.</span></p>
+</footer>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
