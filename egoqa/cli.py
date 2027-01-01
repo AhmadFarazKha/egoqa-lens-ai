@@ -94,15 +94,22 @@ def cmd_compare(args) -> int:
     return 0
 
 
+def cmd_serve(args) -> int:
+    from .server import serve
+    return serve(port=args.port)
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="egoqa", description=__doc__)
     sub = parser.add_subparsers(dest="command", required=True)
     for name, func in (("demo", cmd_demo), ("validate", cmd_validate),
-                       ("compare", cmd_compare)):
+                       ("compare", cmd_compare), ("serve", cmd_serve)):
         p = sub.add_parser(name)
         p.add_argument("--seed", type=int, default=42)
         if name == "demo":
             p.add_argument("--out", default="examples")
+        if name == "serve":
+            p.add_argument("--port", type=int, default=8000)
         if name == "compare":
             p.add_argument("clip_a")
             p.add_argument("clip_b")
