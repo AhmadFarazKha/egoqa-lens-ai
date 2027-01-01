@@ -57,3 +57,7 @@ th{color:var(--muted);font-weight:600}
 footer{padding:1rem clamp(1rem,5vw,4rem) 2rem;color:var(--muted);font-size:.9rem}
 [dir="rtl"] .bar i{background:linear-gradient(270deg,var(--teal),var(--blue))}
 @media(max-width:640px){.seg{font-size:.58rem}th,td{padding:.4rem .3rem;font-size:.82rem}}
+
+.steps{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:10px}
+.steps li{background:#f1f5f9;border-radius:12px;padding:12px 16px;font-weight:600}
+.step-num{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:#0ea5a4;color:#fff;margin-inline-end:10px;font-size:15px}

@@ -15,7 +15,7 @@ const I18N = {
     clip:"Clip", total:"Total /100", verdict:"Verdict", qa:"QA flags",
     physical:"Physical", temporal:"Temporal", contact:"Hand–object", occlusion:"Occlusion", privacy:"Privacy",
     winner:"Winner", margin:"margin", clean:"QA clean rate", observed:"Observed agreement",
-    firstErrorAt:"first error at"},
+    firstErrorAt:"first error at", steps:"The 15 steps, in front — every step, in order"},
   ur: {dir:"rtl", tagline:"ایگو سینٹرک ڈیٹا اینوٹیشن، ویڈیو لیبلنگ، QA جائزہ اور فزیکل AI ویڈیو ایویلیوایشن — ایک ہی چلنے والا نظام۔",
     synthetic:"صرف مصنوعی ڈیمو ڈیٹا — اصل فوٹیج نہیں", language:"زبان",
     timeline:"اینوٹیشن ٹائم لائن — fold_clothes جوڑا (A اچھا، B خراب)",
@@ -28,7 +28,7 @@ const I18N = {
     clip:"کلپ", total:"مجموعہ /100", verdict:"فیصلہ", qa:"QA نشانات",
     physical:"جسمانی", temporal:"وقتی", contact:"ہاتھ–چیز", occlusion:"اوکلوژن", privacy:"رازداری",
     winner:"فاتح", margin:"فرق", clean:"QA صاف شرح", observed:"مشاہدہ اتفاق",
-    firstErrorAt:"پہلی غلطی بوقت"},
+    firstErrorAt:"پہلی غلطی بوقت", steps:"15 مراحل، سامنے — ہر مرحلہ ترتیب سے"},
   ar: {dir:"rtl", tagline:"تعليق بيانات منظور الشخص الأول، ووسم الفيديو، ومراجعة الجودة، وتقييم فيديو الذكاء الاصطناعي الفيزيائي — نظام واحد قابل للتشغيل.",
     synthetic:"بيانات تجريبية اصطناعية فقط — لا لقطات حقيقية", language:"اللغة",
     timeline:"الخط الزمني للتعليق — زوج fold_clothes (A جيد مقابل B معيب)",
@@ -41,7 +41,7 @@ const I18N = {
     clip:"المقطع", total:"المجموع /100", verdict:"الحكم", qa:"علامات الجودة",
     physical:"فيزيائي", temporal:"زمني", contact:"يد–غرض", occlusion:"حجب", privacy:"خصوصية",
     winner:"الفائز", margin:"الهامش", clean:"نسبة نظافة الجودة", observed:"الاتفاق المشاهد",
-    firstErrorAt:"الخطأ الأول عند"},
+    firstErrorAt:"الخطأ الأول عند", steps:"الخطوات الخمس عشرة، في المقدمة — كل خطوة بالترتيب"},
   zh: {dir:"ltr", tagline:"第一人称数据标注、视频打标、QA 审核与物理 AI 视频评估——一个可运行的系统。",
     synthetic:"仅合成演示数据——无真实影像", language:"语言",
     timeline:"标注时间线 — fold_clothes 配对（A 良好 vs B 有缺陷）",
@@ -54,9 +54,9 @@ const I18N = {
     clip:"片段", total:"总分 /100", verdict:"判定", qa:"QA 标记",
     physical:"物理", temporal:"时间", contact:"手–物体", occlusion:"遮挡", privacy:"隐私",
     winner:"胜者", margin:"差距", clean:"QA 清洁率", observed:"观察一致率",
-    firstErrorAt:"首个错误于"}
+    firstErrorAt:"首个错误于", steps:"15 个步骤，全部呈现——每一步按顺序"}
 };
-const D = window.EGOQA_DATA;
+let D = window.EGOQA_DATA;
 let lang = localStorage.getItem("egoqa-lang") || "en";
 if (!I18N[lang]) lang = "en";
 const t = () => I18N[lang];
@@ -118,9 +118,35 @@ function render() {
   ].map(([k, v]) => `<div class="kv"><span>${k}</span><strong>${v}</strong></div>`).join("");
 }
 
+const STEP_TITLES = ["Receive the egocentric clip","Privacy and consent sweep","Watch the full clip",
+  "Timeline segmentation","Hand and object bounding-box labeling","Track IDs and occlusion handling",
+  "Frame QA: blur, exposure, visibility","Rubric scoring: five dimensions","First-visible-error timestamp",
+  "Cause-and-effect justification","A/B comparison","Second reviewer and Cohen's kappa",
+  "Accept, review, or reject decision","Export JSONL, COCO and YOLO","Report, dashboard and interview proof"];
+function renderSteps() {
+  el("stepList").innerHTML = STEP_TITLES.map((title, i) =>
+    `<li><span class="step-num">${i + 1}</span> ${title}</li>`).join("");
+}
 el("langSelect").addEventListener("change", (e) => {
   lang = e.target.value;
   localStorage.setItem("egoqa-lang", lang);
-  render();
+  render(); renderSteps();
 });
-render();
+render(); renderSteps();
+/* When served by the backend (python -m egoqa serve), refresh from the live
+   API; opened as a static file, the bundled data.js fallback stays. */
+if (location.protocol.startsWith("http")) {
+  fetch("/api/demo-report").then((r) => r.ok ? r.json() : Promise.reject())
+    .then((report) => {
+      D = {
+        headline: report.headline_metrics,
+        clips: report.clips.map((c) => ({...c, qa_flag_count: c.qa_flags.length,
+          qa_types: c.qa_flags.map((f) => f.type),
+          segments: c.segments.map((s) => ({...s, duration_s: s.end_s - s.start_s}))})),
+        pairs: report.pairwise_ab,
+        kappa: report.inter_rater_agreement,
+        qa: report.qa_summary,
+      };
+      render();
+    }).catch(() => { /* static fallback already rendered */ });
+}
