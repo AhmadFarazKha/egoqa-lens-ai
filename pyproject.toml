@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "egoqa-lens-ai"
+version = "1.0.0"
+description = "Egocentric data annotation, video labeling, QA review and physical-AI video evaluation"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Ahmad Faraz Khan" }]
+keywords = ["egocentric", "video-annotation", "data-labeling", "qa", "computer-vision",
+            "physical-ai", "robotics-data", "evaluation", "cohens-kappa"]
+dependencies = []
+
+[project.scripts]
+egoqa = "egoqa.cli:main"
+
+[tool.setuptools]
+packages = ["egoqa"]
